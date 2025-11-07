@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Student Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; background-color: #f0f0f0; }
+        .container { background-color: white; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; width: 100%; }
+        button:hover { background-color: #45a049; }
+        #response { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>College Student Information Form</h1>
+        <p>Please fill in your details below.</p>
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="text" id="rollNo" placeholder="Roll Number" required>
+            <input type="text" id="subject" placeholder="Subject (e.g., Computer Science)" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="response"></div>
+    </div>
+
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            const name = document.getElementById('name').value.trim();
+            const rollNo = document.getElementById('rollNo').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            if (!name || !rollNo || !subject || !email) {
+                document.getElementById('response').innerText = 'Please fill in all fields.';
+                document.getElementById('response').style.color = 'red';
+                return;
+            }
+            
+            // Basic email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('response').innerText = 'Please enter a valid email address.';
+                document.getElementById('response').style.color = 'red';
+                return;
+            }
+            
+            // Simulate submission (in a real app, send to server)
+            document.getElementById('response').innerText = `Thank you, ${name}! Your information has been submitted.`;
+            document.getElementById('response').style.color = 'green';
+            
+            // Clear form
+            document.getElementById('studentForm').reset();
+        });
+    </script>
+</body>
+</html>
